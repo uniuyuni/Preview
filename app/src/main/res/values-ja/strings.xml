@@ -1,0 +1,11 @@
+<resources>
+    <string name="error_no_back_camera">この端末には背面カメラがありません。</string>
+    <string name="error_permission_denied">プレビューにはカメラの権限が必要です。</string>
+    <string name="error_open">カメラを開けませんでした。</string>
+    <string name="error_configure">このカメラはこのプレビューに対応していません。</string>
+    <string name="error_start_preview">プレビューを開始できませんでした。</string>
+    <string name="error_disconnected">カメラが他のアプリに使われました。</string>
+    <string name="error_in_use">カメラは他のアプリが使用中です。</string>
+    <string name="error_disabled">この端末ではカメラが無効になっています。</string>
+    <string name="error_camera">カメラでエラーが起きました。アプリを再起動してください。</string>
+</resources>

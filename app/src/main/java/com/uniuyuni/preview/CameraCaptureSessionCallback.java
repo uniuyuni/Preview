@@ -4,21 +4,23 @@ import android.hardware.camera2.CameraAccessException;
 import android.hardware.camera2.CameraCaptureSession;
 import android.hardware.camera2.CaptureRequest;
 
+import androidx.annotation.NonNull;
+
 public class CameraCaptureSessionCallback extends CameraCaptureSession.StateCallback {
 
-    private CameraCaptureSession mCameraCaptureSession = null;
     private final CaptureRequest.Builder mCaptureRequestBuilder;
+    private final CameraErrorListener mErrorListener;
+    private CameraCaptureSession mCameraCaptureSession = null;
+    private boolean mClosed = false;
 
-    // 空のコールバック
-    private class CaptureCallback extends CameraCaptureSession.CaptureCallback {
-    }
-
-    CameraCaptureSessionCallback(CaptureRequest.Builder captureRequestBuilder) {
+    CameraCaptureSessionCallback(CaptureRequest.Builder captureRequestBuilder, CameraErrorListener errorListener) {
         mCaptureRequestBuilder = captureRequestBuilder;
+        mErrorListener = errorListener;
     }
 
-    // 終了時に呼ぶ
+    // 終了時に呼ぶ。セッションの用意が終わる前に呼ばれても、用意ができた時点で閉じる。
     public void close() {
+        mClosed = true;
         if (mCameraCaptureSession != null) {
             mCameraCaptureSession.close();
             mCameraCaptureSession = null;
@@ -26,25 +28,27 @@ public class CameraCaptureSessionCallback extends CameraCaptureSession.StateCall
     }
 
     @Override
-    public void onConfigured(CameraCaptureSession session) {
-
-        try {
-            // プレビューの開始(撮影時に第2引数のコールバッククラスが呼ばれる)
-            session.setRepeatingRequest(mCaptureRequestBuilder.build(), new CaptureCallback(), null);
-
-            // 保持
-            mCameraCaptureSession = session;
-
-        } catch (CameraAccessException e) {
+    public void onConfigured(@NonNull CameraCaptureSession session) {
+        if (mClosed) {
             session.close();
-            mCameraCaptureSession = null;
+            return;
+        }
+        mCameraCaptureSession = session;
+        try {
+            // プレビューの開始
+            session.setRepeatingRequest(mCaptureRequestBuilder.build(), null, null);
+        } catch (CameraAccessException | IllegalStateException e) {
+            // IllegalStateException: 直前にカメラが閉じられた
+            close();
+            mErrorListener.onCameraError(R.string.error_start_preview, e);
         }
     }
 
     @Override
-    public void onConfigureFailed(CameraCaptureSession session) {
-        //失敗時の処理を記載
+    public void onConfigureFailed(@NonNull CameraCaptureSession session) {
         session.close();
-        mCameraCaptureSession = null;
+        if (!mClosed) {
+            mErrorListener.onCameraError(R.string.error_configure, null);
+        }
     }
 }

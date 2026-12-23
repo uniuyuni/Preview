@@ -1,3 +1,12 @@
 <resources>
-    <string name="app_name">Preview</string>
+    <string name="app_name" translatable="false">Preview</string>
+    <string name="error_no_back_camera">This device has no back camera.</string>
+    <string name="error_permission_denied">Camera permission is required to show the preview.</string>
+    <string name="error_open">Could not open the camera.</string>
+    <string name="error_configure">The camera does not support this preview.</string>
+    <string name="error_start_preview">Could not start the preview.</string>
+    <string name="error_disconnected">The camera was taken by another app.</string>
+    <string name="error_in_use">The camera is in use by another app.</string>
+    <string name="error_disabled">The camera is disabled on this device.</string>
+    <string name="error_camera">A camera error occurred. Please restart the app.</string>
 </resources>

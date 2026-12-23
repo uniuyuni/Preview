@@ -2,47 +2,58 @@ plugins {
     id 'com.android.application'
 }
 
+// リリース署名の鍵は公開リポジトリに置かない。~/.gradle/gradle.properties に
+//   previewStoreFile=/path/to/upload.jks
+//   previewStorePassword=...
+//   previewKeyAlias=key0
+//   previewKeyPassword=...
+// を書くと、それで署名する。無ければデバッグ鍵で署名する (端末に入れて試すだけならこれで足りる)。
+def releaseStoreFile = findProperty('previewStoreFile')
+
 android {
     signingConfigs {
         release {
-        storeFile file('/Users/uniuyuni/AndroidStudioProjects/Untitled')
-            storePassword 'REMOVED'
-            keyAlias 'key0'
-            keyPassword 'REMOVED'
+            if (releaseStoreFile) {
+                storeFile = file(releaseStoreFile)
+                storePassword = findProperty('previewStorePassword')
+                keyAlias = findProperty('previewKeyAlias') ?: 'key0'
+                keyPassword = findProperty('previewKeyPassword')
+            }
         }
     }
-    namespace 'com.uniuyuni.preview'
-    compileSdk 32
+    namespace = 'com.uniuyuni.preview'
+    compileSdk = 36
+    compileSdkMinor = 1
 
     defaultConfig {
-        applicationId "com.uniuyuni.preview"
-        minSdk 23
-        targetSdk 32
-        versionCode 1
-        versionName "1.0"
+        applicationId = "com.uniuyuni.preview"
+        minSdk = 23
+        targetSdk = 36
+        versionCode = 2
+        versionName = "1.1"
 
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
         release {
-            minifyEnabled false
+            minifyEnabled = false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.release
+            signingConfig = releaseStoreFile ? signingConfigs.release : signingConfigs.debug
         }
     }
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
     }
 }
 
 dependencies {
 
-    implementation 'androidx.appcompat:appcompat:1.5.1'
-    implementation 'com.google.android.material:material:1.7.0'
-    implementation 'androidx.constraintlayout:constraintlayout:2.1.3'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.0'
     testImplementation 'junit:junit:4.13.2'
-    androidTestImplementation 'androidx.test.ext:junit:1.1.4'
-    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.0'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
 }

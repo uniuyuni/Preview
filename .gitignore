@@ -7,3 +7,8 @@ local.properties
 /app/build
 /app/debug
 /app/release
+*.pepk
+*.jks
+*.keystore
+/dist
+/build
