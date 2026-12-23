@@ -37,7 +37,8 @@ pr-test-analyzer はテストが雛形だけだったので使っていない。
 
 ### 整理(ユーザー承認分のみ)
 - `~/.Trash/Preview_cleanup_20261223/` へ移動: `app/build`(81.2 MB 以上)、`app/debug`(2023 年のデバッグ aab、4.2 MB)、`.gradle`(3.4 MB)、`build`(136 KB)、`.idea`(40 KB)、空ディレクトリ `app/src/androidTest/java/com/example`。ゴミ箱を空にすると約 89 MB 以上空く(clone-du 測定)。
-- 残したもの: `app/release`(2023 年に本物の鍵で署名した 1.0 の aab/apk。署名者 CN=uniuyuni、証明書 SHA-256 `ad5659084d3476d900bf99754da2669c15587a315fb46482fb5f63c6e19de5e2`)、`dist/`、`private_key.pepk`。
+- 配布方針の決定後に追加で移動: `app/release`(旧 Play 版 1.0 の署名済み aab/apk、7.8 MB。署名者 CN=uniuyuni、証明書 SHA-256 `ad5659084d3476d900bf99754da2669c15587a315fb46482fb5f63c6e19de5e2`)、`private_key.pepk`。合計で空にすると約 97 MB 以上空く。
+- 残したもの: `dist/`(新しい APK)。
 
 ## 未解決・次の作業
 - 配布方針(2026-12-23 ユーザー決定): Google Play の開発者アカウントは閉鎖済み。Play には出さず、APK を端末へ直接入れる。
