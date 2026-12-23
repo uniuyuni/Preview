@@ -35,6 +35,12 @@ pr-test-analyzer はテストが雛形だけだったので使っていない。
 - `git filter-branch` で全コミットから `private_key.pepk` を除き、app/build.gradle のパスワードを伏せ字にして origin/main へ force push。
 - 注意: GitHub 上では古いコミットが SHA 指定でしばらく見える可能性があり、既にクローンした人の手元にも残る。パスワードは漏れたものとして扱うこと。
 
+### 整理(ユーザー承認分のみ)
+- `~/.Trash/Preview_cleanup_20261223/` へ移動: `app/build`(81.2 MB 以上)、`app/debug`(2023 年のデバッグ aab、4.2 MB)、`.gradle`(3.4 MB)、`build`(136 KB)、`.idea`(40 KB)、空ディレクトリ `app/src/androidTest/java/com/example`。ゴミ箱を空にすると約 89 MB 以上空く(clone-du 測定)。
+- 残したもの: `app/release`(2023 年に本物の鍵で署名した 1.0 の aab/apk。署名者 CN=uniuyuni、証明書 SHA-256 `ad5659084d3476d900bf99754da2669c15587a315fb46482fb5f63c6e19de5e2`)、`dist/`、`private_key.pepk`。
+
 ## 未解決・次の作業
-- リリース用アップロード鍵の所在が不明(旧設定のパス `~/AndroidStudioProjects/Untitled` は存在しない)。Play に更新を出すなら、鍵を見つけるか Play Console でアップロード鍵のリセットを申請する。
+- リリース用アップロード鍵の所在が不明(旧設定のパス `~/AndroidStudioProjects/Untitled` は存在しない)。上の SHA-256 で鍵を探す。
+  - `private_key.pepk` があるので Play App Signing 登録済みと推定(未確認)。その場合アプリ署名鍵は Google が持っており、失ったのはアップロード鍵だけ → 新しい鍵を作り Play Console でアップロード鍵のリセットを申請すれば同じアプリとして更新できる(推奨)。
+  - 新規アプリとして出し直す案は、同じ applicationId を再利用できないので `com.uniuyuni.preview` から変える必要があり、既存の利用者には更新が届かない(不採用候補)。
 - 実機で縦・横・逆さ・アプリ切り替え・権限拒否を確認する。
